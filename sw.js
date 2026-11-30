@@ -1,5 +1,5 @@
 // 오프라인 캐시: 첫 방문 뒤에는 인터넷 없이도 열린다.
-const CACHE = "lineup-pilot-v1";
+const CACHE = "lineup-pilot-v3";
 const FILES = ["./","./index.html","./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
