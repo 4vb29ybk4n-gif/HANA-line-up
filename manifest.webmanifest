@@ -1,0 +1,20 @@
+{
+ "name": "상담 라인업 파일럿",
+ "short_name": "라인업",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#f6f7f8",
+ "theme_color": "#0b7a75",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
