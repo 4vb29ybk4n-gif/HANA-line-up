@@ -3,226 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>창구 상담 라인업 · 영업점 개선 제안</title>
-<meta name="theme-color" content="#0b7a75">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="상담라인업">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>창구 상담 라인업</title>
+<!-- 상담과 의견이 한 화면으로 합쳐져서, 이 주소는 그 화면으로 보냅니다.
+     이미 배포한 QR과 링크가 그대로 동작하도록 남겨 둔 파일입니다. -->
+<link rel="canonical" href="./index.html">
+<meta http-equiv="refresh" content="0; url=./index.html">
+<script>location.replace("./index.html");</script>
 <style>
-:root{
-  --bg:#f6f7f8; --card:#fff; --ink:#1b2224; --sub:#5d6a6e; --line:#e1e6e8;
-  --accent:#0b7a75; --accent-soft:#e3f3f2; --warn:#a8540d; --warn-soft:#fdf1e3;
-  --bad:#b3261e; --bad-soft:#fbe9e7; --hero:#0b5d59; --heroink:#eafaf8;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#121617; --card:#1b2123; --ink:#e8eced; --sub:#9aa7ab; --line:#2c3538;
-    --accent:#4fc3bc; --accent-soft:#17302f; --warn:#f0a35e; --warn-soft:#33261a;
-    --bad:#f2958e; --bad-soft:#3a1f1d; --hero:#0d3d3b; --heroink:#dff5f3;
-  }
-}
-*{box-sizing:border-box}
-body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%;
+body{margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;
+  background:#f6f7f8;color:#1b2224;text-align:center;padding:24px;
   font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
-.wrap{max-width:860px;margin:0 auto;
-  padding:0 calc(16px + env(safe-area-inset-right)) 48px calc(16px + env(safe-area-inset-left))}
-
-/* ── 히어로 ── */
-/* 히어로는 .wrap 바깥에 있으므로 음수 여백을 주면 화면 밖으로 끌려나간다.
-   노치·곡면 화면에서도 글자가 잘리지 않게 안전영역을 더한다. */
-.hero{background:var(--hero);color:var(--heroink);margin:0;
-  padding:26px calc(16px + env(safe-area-inset-right)) 22px calc(16px + env(safe-area-inset-left))}
-.hero .inner{max-width:828px;margin:0 auto}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.8;margin:0 0 8px}
-.hero h1{font-size:25px;line-height:1.3;margin:0 0 8px;color:#fff}
-.hero .tag1{font-size:15px;margin:0;opacity:.92}
-.asof{font-size:12px;opacity:.75;margin:18px 0 0}
-
-h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
-.num{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;flex:none;
-  border-radius:7px;background:var(--accent);color:#fff;font-size:13px;font-weight:700}
-.lead{color:var(--sub);font-size:14px;margin:0 0 14px}
-.staffbar{background:var(--warn-soft);color:var(--warn);border-left:4px solid var(--warn);
-  border-radius:0 8px 8px 0;padding:10px 14px;margin:18px 0 0;font-size:13.5px;font-weight:700}
-.notice{background:var(--bad-soft);color:var(--bad);border:1.5px solid var(--bad);
-  border-radius:12px;padding:14px 16px;margin:12px 0 0;font-size:14px}
-.notice b{display:block;font-size:15px;margin-bottom:4px}
-section{margin:30px 0 0}
-.cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;
-  font-weight:700;font-size:16px;padding:16px;border-radius:12px;margin:12px 0 0;min-height:44px}
-.cta.sub{background:var(--card);color:var(--accent);border:1.5px solid var(--accent);font-size:15px;padding:13px}
-.hint{font-size:13px;color:var(--sub);margin:10px 0 0}
-
-/* ── 잡아내는 것 ── */
-.catches{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap}
-.catch{flex:1 1 230px;background:var(--card);border:1px solid var(--line);
-  border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:13px 14px}
-.catch .h{font-size:14px;font-weight:700;margin:0 0 7px}
-.catch .ex{font-size:13px;color:var(--sub);margin:0}
-.catch .ex b{color:var(--ink);font-variant-numeric:tabular-nums}
-.strike{text-decoration:line-through;opacity:.65}
-
-.idea{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0 0;background:var(--card)}
-.idea .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.idea .title{font-weight:700;font-size:15px}
-.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
-.tag.w{background:var(--warn-soft);color:var(--warn)}
-.idea .meta{font-size:12px;color:var(--sub);margin-top:8px}
-.idea p{margin:8px 0 0;font-size:14px}
-.idea .label{font-size:12px;color:var(--sub);font-weight:700}
-.empty{text-align:center;color:var(--sub);padding:26px 10px;font-size:14px;
-  border:1px dashed var(--line);border-radius:12px;margin:12px 0 0}
-.frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0 0;background:var(--card);
-  box-shadow:0 2px 14px rgba(0,0,0,.07)}
-.frame iframe{display:block;width:100%;height:760px;border:0}
-@media (max-width:600px){ .frame iframe{height:580px} .hero h1{font-size:22px} .stat .n{font-size:24px} }
-.foot{font-size:12px;color:var(--sub);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
-a{color:var(--accent)}
+@media (prefers-color-scheme:dark){body{background:#121617;color:#e8eced}}
+a{color:#0b7a75;font-weight:700;font-size:17px}
+p{font-size:15px;line-height:1.6}
 </style>
 </head>
 <body>
-
-<div class="hero">
-  <div class="inner">
-    <p class="kicker">사내 AI 학습(CoP) · 파일럿</p>
-    <h1>연령대만 고르면<br>상품 라인업이 나옵니다</h1>
-    <p class="tag1">창구에서 바로 써보고, 바꿀 점은 이 페이지에서 바로 알려주세요.</p>
-    <p class="asof" id="asof">기준 2026-12-01 · 하나은행 홈페이지 공시 자료 기준</p>
-  </div>
+<div>
+  <p>상담 화면으로 이동하고 있습니다.</p>
+  <p><a href="./index.html">바로 열리지 않으면 여기를 누르세요</a></p>
 </div>
-
-<div class="wrap">
-
-  <div class="staffbar">직원 참고용입니다. 손님 안내 자료가 아니며, 안내 전 하나원큐 또는 전산에서 반드시 확인하세요.</div>
-
-  <!-- ─────────── 구역 1 : 상담 라인업 ─────────── -->
-  <section>
-    <h2><span class="num">1</span> 상담 라인업 — 지금 바로 써보기</h2>
-    <p class="lead" style="margin:6px 0 0">연령대와 직업을 고르면 후보 상품을 순서대로, 이유와 함께 보여줍니다.</p>
-    <a class="cta" id="pilotLink" href="./index.html" target="_blank" rel="noopener">전체 화면으로 열기</a>
-    <div class="frame">
-      <iframe id="pilotFrame" title="상담 라인업 파일럿" loading="lazy"></iframe>
-    </div>
-
-    <h2 style="margin-top:26px">금리표 대신 이걸 쓰는 이유</h2>
-    <p class="lead" style="margin:6px 0 0">공시 금리를 그대로 읽어주는 것과 다른 지점이 세 가지 있습니다.</p>
-    <div class="catches">
-      <div class="catch">
-        <p class="h">나이 때문에 못 받는 금리를 빼고 계산합니다</p>
-        <p class="ex">만 36세 손님에게 급여하나 월복리 적금은
-          <b class="strike">5.65%</b> 가 아니라 <b>4.35%</b>.
-          청년응원 특별금리 1.30%p가 만 35세까지만이기 때문입니다.</p>
-      </div>
-      <div class="catch">
-        <p class="h">금리 기준일이 오래된 상품을 짚어줍니다</p>
-        <p class="ex">공시된 기준일이 최장 <b>1,607일</b> 지난 상품도 있습니다.
-          판매 중 13건 가운데 <b>7건</b>이 1년을 넘겨, 화면에서 '확인 필요'로 뜹니다.</p>
-      </div>
-      <div class="catch">
-        <p class="h">금리가 높아도 지금 못 드는 상품을 구분합니다</p>
-        <p class="ex">청년미래적금은 최고 <b>8.00%</b>지만 모집 기간에만 신청할 수 있어
-          1순위로 올리지 않고 '가입 자격·기간 확인'으로 따로 표시합니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────── 구역 2 : 의견 ─────────── -->
-  <section>
-    <h2><span class="num">2</span> 써보고 느낀 점 알려주세요</h2>
-    <p class="lead" style="margin:6px 0 0">이름을 쓰지 않아도 됩니다. 로그인도 필요 없습니다.
-      이 화면에 더 있으면 좋겠는 것, 창구에서 겪는 다른 불편도 함께 받습니다.</p>
-
-    <div class="notice">
-      <b>작성 전에 확인해 주세요</b>
-      이 페이지는 인터넷에 공개되어 있습니다. 손님 정보, 계좌번호, 내부 전산 화면, 대외비 자료는 절대 적지 마세요.
-      업무 방식에 대한 의견만 남겨주시고, 구체적인 사례는 개인을 특정할 수 없게 적어주세요.
-    </div>
-
-    <a class="cta" id="formLink" href="#" target="_blank" rel="noopener">의견 보내기</a>
-    <a class="cta sub" id="voteLink" href="#" target="_blank" rel="noopener">접수된 의견에 공감 표시하기</a>
-    <p class="hint" id="voteHint">공감이 많은 의견부터 먼저 검토합니다. 여러 개 고르셔도 됩니다.</p>
-
-    <h2 style="margin-top:26px"><span class="num">3</span> 접수된 의견</h2>
-    <p class="lead" style="margin:6px 0 0">받은 의견을 정리해 올립니다. 손님 정보나 대외비가 들어간 내용은 빼고 싣습니다.</p>
-    <div id="ideas"></div>
-  </section>
-
-  <p class="foot">
-    사내 AI 학습(CoP) 활동으로 만든 페이지입니다. 하나은행 공식 안내 자료가 아닙니다.
-    상품 정보는 공개된 상품 페이지를 옮긴 것이며, 손님 안내 전 하나원큐 또는 전산에서 확인하세요.
-  </p>
-</div>
-
-<!-- 설정: 구글폼 주소와 숫자를 여기에 넣으세요 -->
-<script type="application/json" id="config">
-{
-  "pilotUrl": "./index.html",
-  "formUrl": "https://forms.gle/jNhw4oWHhdv6uWaH6",
-  "voteUrl": "",
-  "stats": {
-    "asOf": "2026-12-01"
-  },
-  "ideas": [
-    {
-      "title": "절세 상품도 안내해주면 좋겠어요",
-      "area": "상품 안내",
-      "votes": 0,
-      "status": "반영 중",
-      "date": "2026-12-01"
-    }
-  ]
-}
-</script>
-
-<script>
-(function(){
-  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-
-  var cfg={};
-  try{ cfg=JSON.parse(document.getElementById("config").textContent)||{}; }catch(e){}
-
-  // 폼 주소가 비어 있으면 버튼을 눌러도 엉뚱한 곳으로 가지 않게 막는다
-  function wire(id,url,alsoHide){
-    var a=document.getElementById(id);
-    if(url && url.indexOf("https://")===0){ a.href=url; return true; }
-    a.style.display="none";                       // 주소 없으면 버튼을 숨긴다
-    if(alsoHide){ var x=document.getElementById(alsoHide); if(x) x.style.display="none"; }
-    return false;
-  }
-  var pilot = cfg.pilotUrl || "./index.html";
-  document.getElementById("pilotLink").href = pilot;
-  document.getElementById("pilotFrame").src = pilot;
-
-  wire("formLink", cfg.formUrl);
-  wire("voteLink", cfg.voteUrl, "voteHint");
-
-  // 자료 기준일 (예약작업이 stats.asOf 만 고치면 된다)
-  var st = cfg.stats || {};
-  if(st.asOf){
-    document.getElementById("asof").textContent =
-      "기준 " + st.asOf + " · 하나은행 홈페이지 공시 자료 기준";
-  }
-
-  var box=document.getElementById("ideas");
-  var list=Array.isArray(cfg.ideas)?cfg.ideas:[];
-  if(!list.length){
-    box.innerHTML='<div class="empty">아직 올라온 의견이 없습니다.<br>첫 의견을 남겨주세요.</div>';
-  }else{
-    list.sort(function(a,b){return (b.votes||0)-(a.votes||0)});
-    box.innerHTML=list.map(function(it){
-      var h='<article class="idea"><div class="top"><div class="title">'+esc(it.title)+'</div>';
-      h+='<span class="tag'+(it.status==="검토 중"?" w":"")+'">'+esc(it.status||"접수")+'</span></div>';
-      if(it.now)  h+='<p><span class="label">지금은</span><br>'+esc(it.now)+'</p>';
-      if(it.want) h+='<p><span class="label">이렇게 되면</span><br>'+esc(it.want)+'</p>';
-      h+='<div class="meta">'+esc(it.area||"기타")
-        +(it.votes?' · 공감 '+(parseInt(it.votes,10)||0)+'명':'')
-        +(it.date?' · '+esc(it.date):'')+'</div></article>';
-      return h;
-    }).join("");
-  }
-})();
-</script>
 </body>
 </html>
