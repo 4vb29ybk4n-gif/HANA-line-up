@@ -464,9 +464,9 @@ details.sc[open]>summary::after{content:"접기"}
     // 급여통장: 급여이체 실적이 아래 적금 우대금리의 전제라 직장인에게는 위로 올린다
     "daldal-tongjang":function(c){
       var SAL={employee:1,sme:1,public:1};
-      if(SAL[c.job]) return {s:108,w:[
+      if(SAL[c.job]) return {s:66,w:[
         "급여이체 하나로 200만원까지 연 2.00%를 받고, 이체\u00b7출금 수수료가 무제한 면제됩니다.",
-        "아래 적금들의 우대금리 대부분이 하나은행 입출금통장을 통한 급여이체 실적을 조건으로 합니다. 급여통장을 먼저 정리한 뒤 적금을 안내하세요."]};
+        "적금보다 금리는 낮지만, 적금 우대금리 대부분이 이 통장을 통한 급여이체 실적을 조건으로 합니다. 급여통장이 없는 손님이면 적금과 함께 권해주세요."]};
       if(c.job==="self"||c.job==="freelance") return {s:58,w:[
         "개인사업자도 가입할 수 있습니다. 다만 우대금리는 급여 적요로 입금된 실적이 있어야 하므로, 사업소득 입금만으로는 받기 어렵습니다."]};
       return {s:45,w:[
@@ -474,14 +474,18 @@ details.sc[open]>summary::after{content:"접기"}
     },
     "geupyeo-tongjang":function(c){
       var SAL={employee:1,sme:1,public:1};
-      if(SAL[c.job]&&c.band.max<=35) return {s:84,w:[
+      if(SAL[c.job]&&c.band.max<=35) return {s:48,w:[
         "만 35세 이하 급여이체 직장인에게 100만원까지 연 1.40%를 제공합니다.",
         "다만 한도 100만원에 최고 연 1.50%라, 달달 하나 통장(200만원\u00b7연 2.00%)보다 불리합니다. 두 통장을 비교해 안내하세요."]};
-      if(SAL[c.job]) return {s:38,w:[
+      if(SAL[c.job]) return {s:20,w:[
         "청년직장인 우대금리는 만 35세 이하만 받습니다. 이 연령대는 기본금리 연 0.10%만 적용되므로 달달 하나 통장이 낫습니다."]};
       return {s:24,w:["급여이체 직장인을 위한 통장입니다."]};
     },
-    "jugeorae-tongjang":function(c){return {s:55,w:["주거래 이체 실적을 쌓는 통장입니다. 혜택은 금리가 아니라 수수료 면제입니다."]}},
+    "jugeorae-tongjang":function(c){
+      if({employee:1,sme:1,public:1}[c.job]) return {s:35,w:[
+        "주거래 이체 실적을 쌓는 통장입니다. 급여를 받는 손님이라면 달달 하나 통장이 금리\u00b7수수료 모두 유리합니다."]};
+      return {s:55,w:["주거래 이체 실적을 쌓는 통장입니다. 혜택은 금리가 아니라 수수료 면제입니다. 급여가 없어도 카드대금\u00b7공과금\u00b7관리비 이체로 실적을 만들 수 있습니다."]};
+    },
     "hana-easy":function(c){return {s:95,w:["외국인 전용 상품으로, 해외송금 건수와 금액에 따라 우대금리를 받을 수 있습니다."]}}
   };
 
@@ -628,11 +632,11 @@ details.sc[open]>summary::after{content:"접기"}
     var rule=RULES[p.id], res=rule?rule(c):{s:0,w:[]};
     var score=res.s, why=(res.w||[]).slice();
     if(p.type==="입출금"){
-      if(c.newCust){ score+=60;
+      if(c.newCust){ score+=50;
         why.unshift("보유 상품이 없는 신규 손님이므로 이 통장부터 만들어야 합니다. 적금 우대금리 대부분이 입출금통장 실적 조건입니다."); }
     } else if({employee:1,sme:1,public:1}[c.job] && (p.perkItems||[]).some(function(it){
                 return /급여/.test(it.name)||/급여/.test(it.cond)})){
-      why.push("이 상품의 우대금리는 하나은행 입출금통장을 통한 급여이체 실적이 조건입니다. 급여통장이 없으면 위의 급여통장부터 안내하세요.");
+      why.push("이 상품의 우대금리는 하나은행 입출금통장을 통한 급여이체 실적이 조건입니다. 급여통장이 없는 손님이면 급여통장을 함께 안내하세요.");
     } else if(c.newCust && (p.perkItems||[]).length){
       why.push("우대금리 조건에 급여이체·자동이체·카드결제가 들어가므로, 입출금통장을 먼저 만든 뒤에야 실제로 받을 수 있습니다.");
     }
