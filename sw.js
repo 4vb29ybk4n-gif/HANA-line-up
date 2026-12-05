@@ -1,6 +1,6 @@
 // 오프라인에서도 열리게 하되, 인터넷이 있으면 항상 최신 화면을 먼저 받는다.
 // (캐시를 먼저 보면 금리를 갱신해도 홈 화면 앱은 옛날 화면을 계속 보여준다)
-const CACHE = "lineup-pilot-v14";
+const CACHE = "lineup-pilot-v15";
 const FILES = ["./","./index.html","./board.html",
                "./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png"];
 
